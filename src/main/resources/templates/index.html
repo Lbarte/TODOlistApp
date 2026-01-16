@@ -1,0 +1,26 @@
+<!doctype html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Getting Started with Calculator</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+</head>
+<body>
+
+<h1>TODO list app</h1>
+
+<form action="#" th:action="@{/index}" th:object="${index}" method="post">
+    Add a task:
+    <p>Task: <input type="text" th:field="${index.task}" /></p>
+    <p><input type="submit" value="Submit"/>
+    TODO list
+    <p >new </p>
+    <p th:if="${#lists.isEmpty(tasks)}">No tasks found.</p>
+    <ul>
+        <li th:each="t : ${index.tasks}"
+            th:text="${t}">
+        </li>
+    </ul>
+</form>
+
+</body>
+</html>
